@@ -585,10 +585,24 @@ button {
   font-size: 1.45rem;
 }
 
+.project-card .project-heading .project-status {
+  margin: 6px 0 0;
+}
+
 .project-videos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .project-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-video:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-video {
