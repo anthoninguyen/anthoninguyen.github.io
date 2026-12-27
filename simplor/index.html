@@ -80,95 +80,14 @@
     </div>
   </section>
 
-  <section id="results">
-    <h2>Results</h2>
-    <p>36 Android walks in KAIST N1, each replayed five times on the recorded sensor data (8,435 indoor
-      checkpoint presses). SR@<i>k</i> is the share of indoor checkpoints where the estimate at the moment of
-      the press is within <i>k</i>&nbsp;m and on the right floor; estimates are causal (only data up to the
-      press).</p>
-    <div class="table-wrap">
-      <table class="table">
-        <thead>
-          <tr><th>Route</th><th>SR@1</th><th>SR@2</th><th>SR@4</th><th>SR@6</th><th>Median</th><th>P90</th><th>Floor</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>T01 (9 floors)</td><td>58.2</td><td>83.2</td><td>94.3</td><td>97.9</td><td>0.84 m</td><td>3.10 m</td><td>100</td></tr>
-          <tr><td>T02 (7 floors)</td><td>47.4</td><td>75.0</td><td>93.2</td><td>97.1</td><td>1.05 m</td><td>3.26 m</td><td>100</td></tr>
-          <tr><td>T03 (5 floors)</td><td>45.5</td><td>71.6</td><td>90.4</td><td>96.8</td><td>1.13 m</td><td>3.95 m</td><td>100</td></tr>
-          <tr><td>T04 (indoor–outdoor)</td><td>25.1</td><td>51.2</td><td>78.8</td><td>91.3</td><td>1.92 m</td><td>5.60 m</td><td>100</td></tr>
-          <tr class="ours"><td>All 36 walks</td><td>46.2</td><td>72.4</td><td>90.3</td><td>96.2</td><td>1.10 m</td><td>3.97 m</td><td>100</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">SR@<i>k</i> and Floor (presses on the correct floor) in %. These 36 walks are also the walks
-      the system was tuned on.</p>
-  </section>
-
   <section id="dataset">
     <h2>Dataset</h2>
     <p>The FloorWalk dataset contains long Android smartphone walks through a nine-storey university
-      building, with stairs, elevators and outdoor segments: 36 walks on 6 phones of 5 models. Each route was
+      building, with stairs, elevators and outdoor segments. Each route was
       walked by a group who started together, one phone each, holding it however they liked and pressing a
       volume key at every checkpoint. The dataset holds the inertial, barometer and GNSS data (including raw
       GNSS measurements and satellite status) and the checkpoint ground truth.</p>
     <p class="center"><span class="link-off">[Dataset download: coming soon]</span></p>
-    <div class="table-wrap">
-      <table class="table" id="dataset-table">
-        <thead>
-          <tr><th>Building</th><th>Floors</th><th>Walks</th><th>Phones</th><th>Checkpoint presses</th><th>Floor changes</th><th>Duration (h)</th><th>Length (km)</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
-    <h3>Routes</h3>
-    <div class="explorer" id="explorer" hidden>
-      <div class="controls">
-        <div class="seg" role="tablist" aria-label="Route" id="route-tabs"></div>
-        <div class="seg" role="tablist" aria-label="Floor" id="floor-tabs"></div>
-      </div>
-      <p class="small" id="route-meta"></p>
-      <p class="small">Checkpoints in the building's floor-local frame on a 10&nbsp;m grid.</p>
-      <div class="plan-box" id="plan-box">
-        <svg id="plan-svg" aria-hidden="true"></svg>
-        <div class="tip" id="plan-tip" hidden></div>
-      </div>
-      <p class="legend">
-        <span><i class="mk walk"></i>walk</span>
-        <span><i class="mk stair"></i>stairs</span>
-        <span><i class="mk elevator"></i>elevator</span>
-        <span><i class="mk door"></i>entrance</span>
-        <span><i class="mk outdoor"></i>outdoors</span>
-      </p>
-    </div>
-    <div class="table-wrap">
-      <table class="table" id="route-table">
-        <thead><tr><th>Route</th><th>Walks</th><th>Checkpoints</th><th>Floors</th><th>Floor changes</th><th>Length</th><th>Median duration</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="related">
-    <h2>Related Projects</h2>
-    <p>SIMPLOR builds on these works on neural inertial navigation and localization.</p>
-    <div class="related">
-      <div class="related-media"><iframe src="https://www.youtube-nocookie.com/embed/JkL3O9jFYrE" title="RoNIN video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <div>
-        <a href="https://ronin.cs.sfu.ca/">RoNIN: Robust Neural Inertial Navigation in the Wild (ICRA 2020)</a>
-        <p>A benchmark of IMU data with ground-truth 3D trajectories under natural human motion, and neural
-          inertial navigation models. SIMPLOR's inertial odometry is the published RoNIN LSTM, streamed on
-          the phone.</p>
-      </div>
-    </div>
-    <div class="related">
-      <div class="related-media"><iframe src="https://www.youtube-nocookie.com/embed/FmkfUKhKe2Q" title="NILoc video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <div>
-        <a href="https://sachini.github.io/niloc">NILoc: Neural Inertial Localization (CVPR 2022)</a>
-        <p>Absolute localization from inertial data alone, with a 53-hour dataset in two university buildings
-          and an office. We report our results with NILoc's success-rate metric, SR@<i>k</i>.</p>
-      </div>
-    </div>
   </section>
 
   <section id="cite">
@@ -187,14 +106,8 @@
     <p>We thank the anonymous participants who walked the benchmark routes.</p>
   </section>
 
-  <footer>
-    <hr>
-    <p>Page layout inspired by the <a href="https://sachini.github.io/niloc">NILoc</a> project page
-      (template by Vincent Sitzmann).</p>
-  </footer>
 </div>
 
-<script src="assets/site-data.js?v=4"></script>
 <script src="app.js?v=4"></script>
 </body>
 </html>
