@@ -717,6 +717,16 @@ button {
   padding: 6px 10px;
 }
 
+.publication-group + .publication-group {
+  margin-top: 40px;
+}
+
+.publication-group-title {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
 .publication-list {
   display: grid;
   gap: 20px;
@@ -766,9 +776,9 @@ button {
   text-transform: uppercase;
 }
 
-.publication-content h3 {
+.publication-content h4 {
   margin: 0 0 12px;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   line-height: 1.25;
 }
 
