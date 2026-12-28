@@ -755,6 +755,18 @@ button {
   background: #ffffff;
 }
 
+.publication-figure-video {
+  display: block;
+  place-items: stretch;
+  align-self: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.publication-figure-video .project-media {
+  width: 100%;
+}
+
 .publication-image {
   width: 100%;
   height: auto;
